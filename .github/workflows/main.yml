@@ -1,0 +1,15 @@
+name: Build Xnpv1
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet publish Xnpv1.csproj -c Release -o ./output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Xnpv1-exe
+          path: ./output/Xnpv1.exe
